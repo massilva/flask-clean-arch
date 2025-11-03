@@ -84,3 +84,15 @@ Contém:
 * **Repositories (Protocol)**: Contratos (interfaces) para acessar dados.
 
 Essa camada **nunca importa nada de Flask, SQLAlchemy, ou bibliotecas externas** — mantendo a independência e a pureza do domínio.
+
+### **Use Cases**
+
+Camada que define **a lógica de aplicação**.
+Cada caso de uso tem uma responsabilidade única (ex: `CreateBook`, `UpdateBook`, etc).
+
+Essa camada depende apenas de abstrações (`BookRepository`) e das entidades.
+Aqui é onde aplicamos o **Single Responsibility** e o **Dependency Inversion (D)** do SOLID.
+
+É comum, em alguns projetos, os use cases não serem representados explicitamente, ficando "implícitos" nas camadas de infra ou adapters.
+
+Em alguns casos, por exemplo, no framework `SpringBoot`, cria-se o `BookService` onde cada método é semelhante a um caso de uso.
