@@ -32,6 +32,27 @@ book_crud_clean/
 
 Antes de descrever as camadas e responsabilidades, descreverei algumas decisões técnicas importantes:
 
+## ⚙️ Decisões Técnicas Importantes
+
+### 🧠 `@dataclass`
+
+As entidades e DTOs utilizam o decorator `@dataclass` para:
+
+* Reduzir código boilerplate (sem precisar implementar `__init__`, `__repr__` etc);
+* Deixar os objetos **imutáveis** (`frozen=True`);
+* Garantir **simplicidade e legibilidade**.
+
+### 💡 Type Hints e `Optional`
+
+O código utiliza **type hints** e o tipo `Optional` para deixar claro o que é obrigatório e o que pode ser nulo.
+Exemplo:
+
+```python
+published_year: Optional[int]
+```
+
+Isso melhora a autocompletação, a leitura e a segurança do código (facilitando o uso de linters e análise estática).
+
 ### 🧩 Protocol vs ABC
 
 Optei por usar **`Protocol`** (do módulo `typing`) em vez de `ABC` (`abc.ABC`) para definir as interfaces.
