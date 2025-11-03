@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from typing import Optional
+from typing import List, Optional
 
 
 @dataclass
@@ -27,3 +27,15 @@ class UpdateBookOutput:
     id: str
     title: str
     price: float
+
+
+@dataclass
+class BookItemOutput:
+    id: str
+    title: str
+    price: float
+
+
+@dataclass
+class ListBooksOutput:
+    books: List[BookItemOutput]
