@@ -1,7 +1,7 @@
 from domain.entities.book import Book
 from domain.repositories.book_repository import BookRepository
-from domain.usecases.book.dtos import CreateBookInput, CreateBookOutput
-from domain.usecases.book.usecase import UseCase
+from usecases.book.dtos import CreateBookInput, CreateBookOutput
+from usecases.book.usecase import UseCase
 
 
 class CreateBookUseCase(UseCase[CreateBookInput, CreateBookOutput]):

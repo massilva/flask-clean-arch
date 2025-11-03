@@ -1,6 +1,6 @@
 from domain.repositories.book_repository import BookRepository
-from domain.usecases.book.dtos import BookItemOutput, ListBooksOutput
-from domain.usecases.book.usecase import UseCase
+from usecases.book.dtos import BookItemOutput, ListBooksOutput
+from usecases.book.usecase import UseCase
 
 
 class ListBooksUseCase(UseCase[None, ListBooksOutput]):

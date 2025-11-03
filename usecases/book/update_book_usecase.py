@@ -1,6 +1,6 @@
 from domain.repositories.book_repository import BookRepository
-from domain.usecases.book.dtos import UpdateBookInput, UpdateBookOutput
-from domain.usecases.book.usecase import UseCase
+from usecases.book.dtos import UpdateBookInput, UpdateBookOutput
+from usecases.book.usecase import UseCase
 
 
 class UpdateBookUseCase(UseCase[UpdateBookInput, UpdateBookOutput]):
