@@ -96,3 +96,10 @@ Aqui é onde aplicamos o **Single Responsibility** e o **Dependency Inversion (D
 É comum, em alguns projetos, os use cases não serem representados explicitamente, ficando "implícitos" nas camadas de infra ou adapters.
 
 Em alguns casos, por exemplo, no framework `SpringBoot`, cria-se o `BookService` onde cada método é semelhante a um caso de uso.
+
+### **Infra**
+
+Camada que implementa detalhes técnicos, como persistência em banco de dados.
+No exemplo, usamos o **SQLAlchemy** como ORM e criamos a classe `SQLAlchemyBookRepository`, que **implementa a interface** `BookRepository`.
+
+Dessa forma, poderíamos facilmente trocar o banco (SQLite → Postgres) sem alterar as regras de negócio.
