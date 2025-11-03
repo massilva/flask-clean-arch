@@ -39,3 +39,13 @@ class BookItemOutput:
 @dataclass
 class ListBooksOutput:
     books: List[BookItemOutput]
+
+
+@dataclass
+class DeleteBookInput:
+    id: str
+
+
+@dataclass
+class DeleteBookOutput:
+    success: bool
