@@ -30,6 +30,28 @@ book_crud_clean/
    └─ serializers.py           # Serialização dos objetos de domínio
 ```
 
+Antes de descrever as camadas e responsabilidades, descreverei algumas decisões técnicas importantes:
+
+### 🧩 Protocol vs ABC
+
+Optei por usar **`Protocol`** (do módulo `typing`) em vez de `ABC` (`abc.ABC`) para definir as interfaces.
+
+**Por quê?**
+
+* `Protocol` permite **tipagem estrutural** — ou seja, qualquer classe que **tenha os mesmos métodos** é considerada compatível.
+* Evita herança rígida e permite **maior flexibilidade e testabilidade**.
+* Ideal para aplicar **Dependency Inversion** sem acoplamento forte.
+
+Exemplo:
+
+```python
+class BookRepository(Protocol):
+    def add(self, book: Book) -> None: ...
+```
+
+Qualquer classe que implemente `add`, `get`, `list`, `update`, e `delete` será aceita como `BookRepository`, sem precisar herdar explicitamente dela.
+
+
 ## 🧩 Camadas e Responsabilidades
 
 ### **Domain**
@@ -38,5 +60,6 @@ Camada mais interna, independente de qualquer framework.
 Contém:
 
 * **Entities**: Modelos de negócio, com regras básicas e validações.
+* **Repositories (Protocol)**: Contratos (interfaces) para acessar dados.
 
 Essa camada **nunca importa nada de Flask, SQLAlchemy, ou bibliotecas externas** — mantendo a independência e a pureza do domínio.
