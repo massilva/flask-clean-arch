@@ -49,3 +49,15 @@ class DeleteBookInput:
 @dataclass
 class DeleteBookOutput:
     success: bool
+
+
+@dataclass
+class GetBookInput:
+    id: str
+
+
+@dataclass
+class GetBookOutput:
+    id: str
+    title: str
+    price: float
